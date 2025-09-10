@@ -1,0 +1,67 @@
+//
+//  ContentView.swift
+//  CountryFlags
+//
+//  Created by Arthy Bikumandla on 04/09/25.
+//
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var countries = ["estonia", "france", "germany", "ireland", "italy","monaco", "nigeria", "poland","russia", "spain", "uk", "us"].shuffled()
+    @State private var correctAns = Int.random(in: 0...2)
+    @State private var scoreFlag = false
+    @State private var result = ""
+    @State private var score = 0
+    @State private var totalTimesPlayed = 0
+    
+    var body: some View {
+        ZStack{
+            LinearGradient(colors: [.cyan, .brown, .black], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            VStack(spacing:20){
+                Text("Guess the country flag").font(.largeTitle.bold())
+                VStack(spacing: 20){
+                    VStack{
+                        Text("Select the right option for the country")
+                        Text("\" \(countries[correctAns]) \"").font(.headline.weight(.bold))
+                    }
+                    ForEach(0..<3){ i in
+                        Button(){
+                            ansTapped(num: i)
+                        }label: {
+                            Text("\(i+1).").foregroundColor(.black)
+                            Image(countries[i])
+                                .shadow(radius: 8)
+                        }
+                    }
+                }
+                Text("Score : \(score)/\(totalTimesPlayed)")
+                    .foregroundColor(.white)
+            }
+        }
+        .alert(result, isPresented: $scoreFlag){
+            Button("Continue" , action: continueNext)
+        }message: {
+            Text("Your score is \(score)/\(totalTimesPlayed)")
+        }
+    }
+    func ansTapped(num : Int){
+        totalTimesPlayed += 1
+        if (num == correctAns){
+            result = "Correct Answer"
+            score += 1
+        }
+        else{
+            result = "Wrong Answer"
+        }
+        scoreFlag = true
+    }
+    func continueNext(){
+        countries.shuffle()
+        correctAns = Int.random(in: 0...2)
+    }
+}
+
+#Preview {
+    ContentView()
+}
