@@ -14,6 +14,8 @@ struct ContentView: View {
     @State private var result = ""
     @State private var score = 0
     @State private var totalTimesPlayed = 0
+    @State private var restart = false
+    
     
     var body: some View {
         ZStack{
@@ -38,11 +40,14 @@ struct ContentView: View {
                 Text("Score : \(score)/\(totalTimesPlayed)")
                     .foregroundColor(.white)
             }
-        }
-        .alert(result, isPresented: $scoreFlag){
-            Button("Continue" , action: continueNext)
-        }message: {
-            Text("Your score is \(score)/\(totalTimesPlayed)")
+            .alert(result, isPresented: $scoreFlag){
+                Button("Continue" , action: continueNext)
+            }message: {
+                Text("Your score is \(score)/\(totalTimesPlayed)")
+            }
+            .alert("Final score : \(score)",isPresented: $restart){
+                Button("Restart", action: restartGame)
+            }
         }
     }
     func ansTapped(num : Int){
@@ -52,13 +57,23 @@ struct ContentView: View {
             score += 1
         }
         else{
-            result = "Wrong Answer"
+            result = "Wrong Answer, you have choosen the flag of \(countries[num])"
         }
         scoreFlag = true
     }
     func continueNext(){
-        countries.shuffle()
-        correctAns = Int.random(in: 0...2)
+        if(totalTimesPlayed < 8){
+            countries.shuffle()
+            correctAns = Int.random(in: 0...2)
+        }
+        else{
+            restart = true
+        }
+    }
+    func restartGame(){
+        score = 0
+        totalTimesPlayed = 0
+        restart = false
     }
 }
 
