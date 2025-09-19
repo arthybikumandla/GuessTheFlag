@@ -7,6 +7,26 @@
 
 import SwiftUI
 
+struct FlagImage: ViewModifier{
+    func body(content: Content) -> some View {
+        content
+            .shadow(radius: 8)
+            .clipShape(.capsule)
+    }
+}
+struct Headings: ViewModifier{
+    func body(content: Content) -> some View {
+        content
+            .font(.largeTitle.bold())
+    }
+}
+
+extension View{
+    func headings() -> some View{
+        modifier(Headings())
+    }
+}
+
 struct ContentView: View {
     @State private var countries = ["estonia", "france", "germany", "ireland", "italy","monaco", "nigeria", "poland","russia", "spain", "uk", "us"].shuffled()
     @State private var correctAns = Int.random(in: 0...2)
@@ -21,11 +41,11 @@ struct ContentView: View {
         ZStack{
             LinearGradient(colors: [.cyan, .brown, .black], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             VStack(spacing:20){
-                Text("Guess the country flag").font(.largeTitle.bold())
+                Text("Guess the country flag").headings()
                 VStack(spacing: 20){
                     VStack{
-                        Text("Select the right option for the country")
-                        Text("\" \(countries[correctAns]) \"").font(.headline.weight(.bold))
+                        Text("Select the right option for the country").bold()
+                        Text("\" \(countries[correctAns]) \"").headings()
                     }
                     ForEach(0..<3){ i in
                         Button(){
@@ -33,7 +53,7 @@ struct ContentView: View {
                         }label: {
                             Text("\(i+1).").foregroundColor(.black)
                             Image(countries[i])
-                                .shadow(radius: 8)
+                                .modifier(FlagImage())
                         }
                     }
                 }
